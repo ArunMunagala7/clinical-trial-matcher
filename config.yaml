@@ -1,0 +1,70 @@
+project:
+  name: "Clinical Trial Matcher"
+  version: "1.0.0"
+  description: "AI-Powered Clinical Trial Matching Using LLMs and Knowledge Graphs"
+
+data:
+  max_trials: 250
+  disease_areas:
+    - "cancer"
+    - "diabetes"
+    - "cardiovascular disease"
+    - "asthma"
+    - "COPD"
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  patients_dir: "data/patients"
+  evaluation_dir: "data/evaluation"
+
+neo4j:
+  uri: "bolt://localhost:7687"
+  username: "neo4j"
+  database: "neo4j"
+  
+graph_schema:
+  nodes:
+    - Trial
+    - Condition
+    - Intervention
+    - EligibilityCriterion
+    - Patient
+    - Location
+  relationships:
+    - HAS_CONDITION
+    - REQUIRES_INTERVENTION
+    - HAS_CRITERION
+    - MATCHES
+    - LOCATED_AT
+    - INCLUDES
+    - EXCLUDES
+
+llm:
+  model: "gpt-4o-mini"
+  temperature: 0.0
+  max_tokens: 2000
+  embedding_model: "text-embedding-3-small"
+  
+matching:
+  retrieval_top_k: 50
+  ranking_top_k: 15
+  confidence_threshold: 0.7
+
+evaluation:
+  num_patients: 50
+  num_test_trials: 300
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1
+    - roc_auc
+    - mrr
+    - ndcg_3
+    - ndcg_5
+    - hit_rate_3
+    - hit_rate_5
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/clinical_trial_matcher.log"
